@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { assets, menuLinks } from "../assets/assets";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAppContext } from "../context/AppContext";
@@ -9,6 +9,7 @@ const Navbar = () => {
 const location=useLocation();
 const [open,setOpen]=useState(false);
 const navigate=useNavigate();
+
 
 const changeRole=async()=>{
   try{
@@ -26,6 +27,18 @@ const changeRole=async()=>{
   }
 }
 
+useEffect(() => {
+  if (open) {
+    document.body.style.overflow = "hidden";
+  } else {
+    document.body.style.overflow = "auto";
+  }
+
+  return () => {
+    document.body.style.overflow = "auto";
+  };
+}, [open]);
+
 
   return (
     <div
@@ -36,16 +49,24 @@ const changeRole=async()=>{
       <Link to="/">
         <img src={assets.logo} alt="Logo" className="h-12" />
       </Link>
+    
       <div
-        className={`max-sm:fixed max-sm:h-screen max-sm:w-full max-sm:top-16 max-sm:right-0 max-sm:border-t max-sm:border-borderColor max-sm:bg-white max-sm:p-4 max-sm:overflow-y-auto max-sm:transition-transform max-sm:duration-300 sm:flex sm:flex-row sm:items-center sm:gap-8 flex flex-col items-start gap-4 ${
-          open ? "max-sm:translate-x-0" : "max-sm:translate-x-full"
-        }`}
-      >
+  className={`max-sm:fixed max-sm:z-50 max-sm:h-screen max-sm:w-full 
+  max-sm:top-16 max-sm:right-0 max-sm:border-t 
+  max-sm:border-borderColor max-sm:bg-white max-sm:p-4 
+  max-sm:overflow-y-auto max-sm:transition-transform 
+  max-sm:duration-300 sm:flex sm:flex-row sm:items-center 
+  sm:gap-8 flex flex-col items-start gap-4 ${
+    open ? "max-sm:translate-x-0" : "max-sm:translate-x-full"
+  }`}
+>
+
         {menuLinks.map((link, index) => (
           <Link
             key={index}
             to={link.path}
             className="max-sm:block sm:inline-block"
+             onClick={() => setOpen(false)}
           >
             {link.name}
           </Link>
@@ -60,11 +81,11 @@ const changeRole=async()=>{
         </div>
 
         <div className="flex gap-6 max-sm:flex-col items-start sm:items-center">
-          <button className="cursor-pointer" onClick={() =>{isOwner? navigate("/owner"):changeRole()}}>
+          <button className="cursor-pointer" onClick={() =>{ setOpen(false);isOwner? navigate("/owner"):changeRole()}}>
            {isOwner ? "Dashboard" : "List Cars"}
           </button>
           <button
-            onClick={() =>{user?logout(): setShowLogin(true)}}
+            onClick={() =>{ setOpen(false);user?logout(): setShowLogin(true)}}
             className="cursor-pointer px-8 py-2 bg-primary hover:bg-primary-dull transition-all text-white rounded-lg"
           >
             {user ? "Logout" : "Login"}

@@ -52,7 +52,7 @@ const AddCar = () => {
   }
    }
    catch(e){
-     toast.error(e.message);
+   toast.error(e.response?.data?.message || e.message);
    }finally{
     setIsLoading(false);
    }

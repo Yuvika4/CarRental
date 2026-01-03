@@ -45,7 +45,7 @@ const fetchDashboardData=async()=>{
     }
   }
   catch(e){
-     toast.error(e.message);
+     toast.error(e.response?.data?.message || e.message);
   }
 }
 

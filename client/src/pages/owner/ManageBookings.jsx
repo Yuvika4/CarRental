@@ -26,7 +26,7 @@ const changeBookingStatus = async (bookingId,status) => {
       toast.error(data.message)
     }
   } catch (e) {
-    toast.error(e.message);
+    toast.error(e.response?.data?.message || e.message);
   }
 };
 

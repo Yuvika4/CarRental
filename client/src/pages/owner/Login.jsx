@@ -27,7 +27,7 @@ const Login = () => {
         }
     }
     catch(e){
-     toast.error("Invalid  Credentials");
+    toast.error(e.response?.data?.message || e.message);
     }
   }
   return (

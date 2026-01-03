@@ -14,11 +14,6 @@ const CarDetails = () => {
 
   useEffect(()=>{
     setCar(cars.find((car)=>car._id===id));
-    // if(!car){
-    //   navigate('/cars');
-    //   scrollTo(0,0);
-    // }
-
   },[id,cars]);
 
   // const handleSubmit=async(e)=>{

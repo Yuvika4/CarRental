@@ -12,7 +12,7 @@ navigate("/cars?pickupLocation=" + pickupLocation + '&pickupDate=' + pickupDate 
 }
 
   return (
-    <div className="h-screen flex flex-col items-center justify-center gap-14 bg-light text-center">
+    <div className="h-screen flex flex-col items-center justify-center gap-14 bg-light text-center pt-[50px] pt-4">
       <h1 className="text-4xl md:text-5xl font-semibold">
         Luxury Cars on Rent
       </h1>
